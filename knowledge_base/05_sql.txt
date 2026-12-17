@@ -1,19 +1,41 @@
-База данных (БД) — место, где хранятся данные в организованном виде. Состоит из таблиц (table), строк (row) и столбцов (column).
+База данных (БД) — место, где хранятся данные
+в организованном виде.
+Состоит из таблиц (table), строк (row) и столбцов (column).
 
-SQL (Structured Query Language) — язык запросов к базам данных. Основные команды: CREATE (создать таблицу), INSERT (добавить данные), SELECT (читать данные), UPDATE (изменить данные), DELETE (удалить данные). Аббревиатура CRUD: Create, Read, Update, Delete.
+SQL (Structured Query Language) — язык запросов к базам данных.
+Основные команды:
+CREATE (создать таблицу),
+INSERT (добавить данные),
+SELECT (читать данные),
+UPDATE (изменить данные),
+DELETE (удалить данные).
+Аббревиатура CRUD: Create, Read, Update, Delete.
 === CHUNK ===
-SQL (Structured Query Language) — язык запросов к базам данных. Основные команды: CREATE (создать таблицу), INSERT (добавить данные), SELECT (читать данные), UPDATE (изменить данные), DELETE (удалить данные). Аббревиатура CRUD: Create, Read, Update, Delete.
-
-SQLite — самая простая БД. Хранится в одном файле, не требует установки сервера, работает прямо из Python через модуль sqlite3 (встроен в Python).
+SQLite — самая простая БД.
+Хранится в одном файле, не требует установки сервера,
+работает прямо из Python через модуль sqlite3
+(встроен в Python).
 === CHUNK ===
-SQLite — самая простая БД. Хранится в одном файле, не требует установки сервера, работает прямо из Python через модуль sqlite3 (встроен в Python).
+Пример создания таблицы:
 
-Пример создания таблицы: CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, age INTEGER, city TEXT).
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    age INTEGER,
+    city TEXT
+);
 
-Пример добавления данных: INSERT INTO students (name, age, city) VALUES (?, ?, ?). Параметры (?) защищают от SQL-инъекций.
+Пример добавления данных:
+
+INSERT INTO students (name, age, city) VALUES (?, ?, ?);
+
+Параметры (?) защищают от SQL-инъекций.
 === CHUNK ===
-Пример создания таблицы: CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, age INTEGER, city TEXT).
+Пример чтения:
 
-Пример добавления данных: INSERT INTO students (name, age, city) VALUES (?, ?, ?). Параметры (?) защищают от SQL-инъекций.
+SELECT * FROM students WHERE city = 'Москва';
+SELECT COUNT(*) FROM students; — посчитать количество.
 
-Пример чтения: SELECT * FROM students WHERE city = 'Москва'. SELECT COUNT(*) FROM students — посчитать количество. На демэкзамене (Задание 2) нужно создать БД с двумя таблицами: raw_texts (исходные тексты) и clean_texts (предобработанные).
+На демэкзамене (Задание 2) нужно создать БД с двумя таблицами:
+raw_texts (исходные тексты)
+clean_texts (предобработанные).
