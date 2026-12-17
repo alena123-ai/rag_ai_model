@@ -78,28 +78,27 @@ def split_text_into_chunks(text: str, chunk_size: int = CHUNK_SIZE,
 
 
 # ==================== ЗАГРУЗКА В ВЕКТОРНУЮ БАЗУ ====================
+CHUNK_SEPARATOR = "=== CHUNK ==="
+
 def load_knowledge_base():
     """
-    Читает все .txt из knowledge_base/, режет на чанки,
-    превращает в эмбеддинги (ChromaDB делает это сама) и сохраняет в векторную БД.
-    Коллекция пересоздаётся при каждом старте — чтобы подхватывать правки файлов.
+    Читает .txt из knowledge_base/, где чанки уже разделены маркером '=== CHUNK ==='.
+    Каждый чанк → отдельный документ в ChromaDB.
     """
     client = chromadb.PersistentClient(path=CHROMA_PATH)
 
-    # Пересоздаём коллекцию, чтобы не плодить дубли чанков
     try:
         client.delete_collection(COLLECTION_NAME)
     except Exception:
         pass
 
-    # Встроенная embedding-функция ChromaDB (работает офлайн, без интернета)
     collection = client.get_or_create_collection(
         name=COLLECTION_NAME,
-        metadata={"hnsw:space": "cosine"},  # косинусная близость
+        metadata={"hnsw:space": "cosine"},
     )
 
     if not os.path.isdir(KB_DIR):
-        print(f"⚠️  Папка '{KB_DIR}' не найдена. Создай её и положи .txt файлы.")
+        print(f"⚠️  Папка '{KB_DIR}' не найдена.")
         return collection
 
     documents, ids, metadatas = [], [], []
@@ -109,9 +108,11 @@ def load_knowledge_base():
             continue
         filepath = os.path.join(KB_DIR, filename)
         with open(filepath, "r", encoding="utf-8") as f:
-            text = f.read()
+            raw = f.read()
 
-        chunks = split_text_into_chunks(text)
+        # Режем по маркеру, чистим пустые
+        chunks = [c.strip() for c in raw.split(CHUNK_SEPARATOR) if c.strip()]
+
         for idx, chunk in enumerate(chunks):
             documents.append(chunk)
             ids.append(f"{filename}::chunk_{idx}")
@@ -126,7 +127,6 @@ def load_knowledge_base():
         print("⚠️  Не найдено ни одного .txt файла в knowledge_base/")
 
     return collection
-
 
 # ==================== ВЕКТОРНЫЙ ПОИСК ====================
 def vector_search(collection, question: str, top_k: int = TOP_K):
