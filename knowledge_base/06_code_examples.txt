@@ -1,19 +1,44 @@
-Загрузка CSV: df = pd.read_csv("dataset.csv").
+Загрузка CSV:
 
-Предобработка: def preprocess_text(text): text = text.lower(); text = re.sub(r'[^а-яё\s]', '', text); words = text.split(); words = [w for w in words if w not in stop_words and len(w) > 2]; words = [morph.parse(w)[0].normal_form for w in words]; return " ".join(words).
+df = pd.read_csv("dataset.csv")
 === CHUNK ===
-Предобработка: def preprocess_text(text): text = text.lower(); text = re.sub(r'[^а-яё\s]', '', text); words = text.split(); words = [w for w in words if w not in stop_words and len(w) > 2]; words = [morph.parse(w)[0].normal_form for w in words]; return " ".join(words).
+Предобработка:
 
-Векторизация: vectorizer = TfidfVectorizer(max_features=5000); X_train_vec = vectorizer.fit_transform(X_train); X_test_vec = vectorizer.transform(X_test). ВАЖНО: на тесте только transform, не fit_transform!
+def preprocess_text(text):
+    text = text.lower()
+    text = re.sub(r'[^а-яё\\s]', '', text)
+    words = text.split()
+    words = [w for w in words if w not in stop_words and len(w) > 2]
+    words = [morph.parse(w)[0].normal_form for w in words]
+    return " ".join(words)
 === CHUNK ===
-Векторизация: vectorizer = TfidfVectorizer(max_features=5000); X_train_vec = vectorizer.fit_transform(X_train); X_test_vec = vectorizer.transform(X_test). ВАЖНО: на тесте только transform, не fit_transform!
+Векторизация:
 
-Обучение: model = LogisticRegression(max_iter=1000); model.fit(X_train_vec, y_train).
+vectorizer = TfidfVectorizer(max_features=5000)
+X_train_vec = vectorizer.fit_transform(X_train)
+X_test_vec = vectorizer.transform(X_test)
 
-Предсказание: y_pred = model.predict(X_test_vec). Метрики: accuracy_score(y_test, y_pred), f1_score(y_test, y_pred, average='weighted').
+ВАЖНО: на тесте только transform, не fit_transform!
 === CHUNK ===
-Обучение: model = LogisticRegression(max_iter=1000); model.fit(X_train_vec, y_train).
+Обучение:
 
-Предсказание: y_pred = model.predict(X_test_vec). Метрики: accuracy_score(y_test, y_pred), f1_score(y_test, y_pred, average='weighted').
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train_vec, y_train)
 
-Сохранение: joblib.dump(model, "model.joblib"); joblib.dump(vectorizer, "vectorizer.joblib"). Загрузка: model = joblib.load("model.joblib").
+Предсказание:
+
+y_pred = model.predict(X_test_vec)
+=== CHUNK ===
+Метрики:
+
+accuracy_score(y_test, y_pred)
+f1_score(y_test, y_pred, average='weighted')
+
+Сохранение:
+
+joblib.dump(model, "model.joblib")
+joblib.dump(vectorizer, "vectorizer.joblib")
+
+Загрузка:
+
+model = joblib.load("model.joblib")
